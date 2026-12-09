@@ -54,7 +54,7 @@
 bash scripts/build_apk.sh
 ```
 
-签名后的 APK 会输出至 `dist/EndfieldFPSUnlocker-v1.0.2.apk`。
+签名后的 APK 会输出至 `dist/EndfieldFPSUnlocker-v1.0.3.apk`。
 
 ## 参考项目
 

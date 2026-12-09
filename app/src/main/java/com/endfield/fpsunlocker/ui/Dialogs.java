@@ -49,14 +49,14 @@ public final class Dialogs {
 
         String appVer = getInstalledVersion(activity, activity.getPackageName());
         TextView versionBadge = new TextView(activity);
-        versionBadge.setText("v" + (appVer != null ? appVer : "1.0.2"));
+        versionBadge.setText("v" + (appVer != null ? appVer : "1.0.3"));
         versionBadge.setTextSize(11.5f);
         versionBadge.setTypeface(null, Typeface.BOLD);
-        versionBadge.setTextColor(activity.getColor(R.color.accent));
+        versionBadge.setTextColor(activity.getColor(R.color.accent_text));
         versionBadge.setPadding(dp(activity, 8), dp(activity, 2), dp(activity, 8), dp(activity, 2));
         GradientDrawable badgeBg = new GradientDrawable();
         badgeBg.setColor(activity.getColor(R.color.bg_surface_alt));
-        badgeBg.setCornerRadius(dp(activity, 10));
+        badgeBg.setCornerRadius(dp(activity, 4));
         versionBadge.setBackground(badgeBg);
         LinearLayout.LayoutParams badgeLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -236,13 +236,13 @@ public final class Dialogs {
         title.setText(titleText);
         title.setTextSize(13.5f);
         title.setTypeface(null, highlightTitle ? Typeface.BOLD : Typeface.NORMAL);
-        title.setTextColor(activity.getColor(highlightTitle ? R.color.accent : R.color.text_primary));
+        title.setTextColor(activity.getColor(highlightTitle ? R.color.accent_text : R.color.text_primary));
         topRow.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView arrow = new TextView(activity);
         arrow.setText("↗");
         arrow.setTextSize(13.5f);
-        arrow.setTextColor(activity.getColor(R.color.accent));
+        arrow.setTextColor(activity.getColor(R.color.accent_text));
         arrow.setPadding(dp(activity, 8), 0, 0, 0);
         topRow.addView(arrow);
         item.addView(topRow);

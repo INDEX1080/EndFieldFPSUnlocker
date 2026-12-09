@@ -50,6 +50,7 @@ public final class MainActivity extends Activity {
     private TextView tvUnlimitedHint;
     private SeekBar sliderFps;
     private LinearLayout presetRow;
+    private Button[] presetButtons;
     private CheckBox cbAutoStart;
     private Button btnStartGame;
 
@@ -119,8 +120,8 @@ public final class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         View topDivider = new View(this);
-        topDivider.setBackgroundColor(getColor(R.color.border_subtle));
-        root.addView(topDivider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+        topDivider.setBackgroundColor(getColor(R.color.accent));
+        root.addView(topDivider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(2)));
 
         // Scrollable body
         ScrollView scroll = new ScrollView(this);
@@ -210,6 +211,7 @@ public final class MainActivity extends Activity {
         // Quick FPS preset chips for easy mobile selection
         presetRow = new LinearLayout(this);
         presetRow.setOrientation(LinearLayout.HORIZONTAL);
+        presetButtons = new Button[FPS_PRESETS.length];
         for (int i = 0; i < FPS_PRESETS.length; i++) {
             final int preset = FPS_PRESETS[i];
             Button chip = new Button(this);
@@ -233,6 +235,7 @@ public final class MainActivity extends Activity {
                 chipLp.setMarginStart(dp(6));
             }
             presetRow.addView(chip, chipLp);
+            presetButtons[i] = chip;
         }
         LinearLayout.LayoutParams presetLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -341,6 +344,7 @@ public final class MainActivity extends Activity {
                     config.targetFps = clamped;
                     updatingUi = true;
                     sliderFps.setProgress(clamped - ModuleConfig.MIN_FPS);
+                    updatePresetSelection();
                     updatingUi = false;
                     PrefsManager.save(MainActivity.this, config);
                 } catch (NumberFormatException ignored) {
@@ -359,6 +363,7 @@ public final class MainActivity extends Activity {
                 updatingUi = true;
                 inputFps.setText(String.valueOf(fps));
                 inputFps.setSelection(inputFps.getText().length());
+                updatePresetSelection();
                 updatingUi = false;
             }
 
@@ -412,7 +417,21 @@ public final class MainActivity extends Activity {
         cbUnlimited.setChecked(config.unlimited);
         cbAutoStart.setChecked(config.autoStart);
         updateFpsControlsEnabled();
+        updatePresetSelection();
         updatingUi = false;
+    }
+
+    private void updatePresetSelection() {
+        if (presetButtons == null) {
+            return;
+        }
+        int currentFps = config.getClampedFps();
+        for (int i = 0; i < FPS_PRESETS.length; i++) {
+            boolean active = !config.unlimited && FPS_PRESETS[i] == currentFps;
+            presetButtons[i].setBackgroundResource(active ? R.drawable.bg_btn_primary : R.drawable.bg_btn_secondary);
+            presetButtons[i].setTextColor(getColor(active ? R.color.on_accent : R.color.text_primary));
+            presetButtons[i].setTypeface(null, active ? Typeface.BOLD : Typeface.NORMAL);
+        }
     }
 
     private void updateFpsControlsEnabled() {
@@ -427,18 +446,21 @@ public final class MainActivity extends Activity {
         btnMinus.setAlpha(alpha);
         btnPlus.setAlpha(alpha);
         tvUnlimitedHint.setVisibility(config.unlimited ? View.VISIBLE : View.GONE);
+        updatePresetSelection();
     }
 
     private void refreshStatus() {
         boolean active = PrefsManager.isModuleReady(this);
         GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(dp(10));
+        bg.setCornerRadius(dp(6));
         if (active) {
             bg.setColor(getColor(R.color.status_ok_bg));
+            bg.setStroke(dp(1), getColor(R.color.status_ok_fg));
             tvStatusBanner.setText("● " + getString(R.string.status_lsposed_active));
             tvStatusBanner.setTextColor(getColor(R.color.status_ok_fg));
         } else {
             bg.setColor(getColor(R.color.status_warn_bg));
+            bg.setStroke(dp(1), getColor(R.color.status_warn_fg));
             tvStatusBanner.setText("▲ " + getString(R.string.status_lsposed_inactive));
             tvStatusBanner.setTextColor(getColor(R.color.status_warn_fg));
         }

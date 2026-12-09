@@ -2,7 +2,7 @@
 <resources>
     <style name="Theme.EndfieldUnlocker" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/bg_window</item>
-        <item name="android:statusBarColor">@color/bg_window</item>
+        <item name="android:statusBarColor">@color/bg_surface</item>
         <item name="android:navigationBarColor">@color/bg_window</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:colorAccent">@color/accent</item>

@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_window">#10141A</color>
-    <color name="bg_surface">#181E27</color>
-    <color name="bg_surface_alt">#222A36</color>
-    <color name="border_subtle">#2D3748</color>
-    <color name="text_primary">#EDF2F7</color>
-    <color name="text_secondary">#94A3B8</color>
-    <color name="accent">#4C94FF</color>
-    <color name="accent_pressed">#347CE6</color>
-    <color name="on_accent">#FFFFFF</color>
-    <color name="status_ok_bg">#123020</color>
+    <color name="bg_window">#0D0F12</color>
+    <color name="bg_surface">#16191F</color>
+    <color name="bg_surface_alt">#20242C</color>
+    <color name="border_subtle">#2E3440</color>
+    <color name="text_primary">#F1F3F5</color>
+    <color name="text_secondary">#9AA2B0</color>
+    <color name="accent">#FFE600</color>
+    <color name="accent_pressed">#D9C300</color>
+    <color name="accent_text">#FFE600</color>
+    <color name="on_accent">#111316</color>
+    <color name="status_ok_bg">#13261C</color>
     <color name="status_ok_fg">#4ADE80</color>
-    <color name="status_warn_bg">#33240D</color>
-    <color name="status_warn_fg">#FBBF24</color>
+    <color name="status_warn_bg">#2B230B</color>
+    <color name="status_warn_fg">#FFE600</color>
 </resources>
