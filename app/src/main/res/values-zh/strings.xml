@@ -60,8 +60,12 @@
     <string name="toast_reset_done">已恢复默认设置</string>
 
     <string name="about_title">关于</string>
-    <string name="about_header">终末地 FPS 解锁器\nv1.0.1</string>
-    <string name="about_desc">用于解除《明日方舟：终末地》(com.hypergryph.endfield) 60Hz/60FPS 帧率限制的 LSPosed 模块。\n\n实现原理参考：\n• hexstr/UnityFPSUnlocker（IL2CPP icall + Display.Mode）\n界面布局参考：\n• 34736384/petitplanet-fps-unlock</string>
+    <string name="about_desc">面向《明日方舟：终末地》（国服 / 国际服）的 LSPosed 帧率解锁模块，用于解除 60Hz / 60FPS 限制。</string>
+    <string name="about_section_repo">项目仓库</string>
+    <string name="about_section_refs">参考项目</string>
+    <string name="about_ref_ufps">IL2CPP icall 与 Display.Mode 实现参考</string>
+    <string name="about_ref_ui">主界面与设置页布局参考</string>
+    <string name="about_ref_xdl">动态链接符号查找库 (MIT)</string>
     <string name="status_dialog_title">模块状态与诊断</string>
     <string name="btn_ok">确定</string>
     <string name="btn_close">关闭</string>

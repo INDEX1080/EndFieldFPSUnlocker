@@ -60,8 +60,12 @@
     <string name="toast_reset_done">Defaults restored</string>
 
     <string name="about_title">About</string>
-    <string name="about_header">Endfield FPS Unlocker\nv1.0.1</string>
-    <string name="about_desc">LSPosed module to unlock 60Hz/60FPS cap for Arknights: Endfield (com.hypergryph.endfield).\n\nImplementation reference:\n• hexstr/UnityFPSUnlocker (IL2CPP icall + Display.Mode)\nUI reference:\n• 34736384/petitplanet-fps-unlock</string>
+    <string name="about_desc">LSPosed module that removes the 60Hz/60FPS cap for Arknights: Endfield (CN &amp; Global).</string>
+    <string name="about_section_repo">Repository</string>
+    <string name="about_section_refs">References</string>
+    <string name="about_ref_ufps">IL2CPP icall &amp; Display.Mode implementation</string>
+    <string name="about_ref_ui">Main &amp; settings UI layout</string>
+    <string name="about_ref_xdl">Dynamic linker symbol lookup (MIT)</string>
     <string name="status_dialog_title">Module Diagnostics</string>
     <string name="btn_ok">OK</string>
     <string name="btn_close">Close</string>

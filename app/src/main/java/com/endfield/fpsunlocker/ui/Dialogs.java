@@ -5,9 +5,13 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.view.Display;
 import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -19,36 +23,94 @@ import com.endfield.fpsunlocker.config.PrefsManager;
 import java.util.Locale;
 
 public final class Dialogs {
+    private static final String REPO_URL = "https://github.com/INDEX1080/EndFieldFPSUnlocker";
+
     private Dialogs() {
     }
 
     public static void showAboutDialog(Activity activity) {
+        ScrollView scroll = new ScrollView(activity);
         int pad = dp(activity, 20);
         LinearLayout box = new LinearLayout(activity);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(pad, dp(activity, 16), pad, dp(activity, 8));
 
-        TextView header = new TextView(activity);
-        header.setText(R.string.about_header);
-        header.setTextSize(17f);
-        header.setTypeface(null, android.graphics.Typeface.BOLD);
-        header.setTextColor(activity.getColor(R.color.text_primary));
-        header.setGravity(Gravity.CENTER_HORIZONTAL);
-        box.addView(header);
+        // Title + version pill
+        LinearLayout headerRow = new LinearLayout(activity);
+        headerRow.setOrientation(LinearLayout.HORIZONTAL);
+        headerRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView title = new TextView(activity);
+        title.setText(R.string.app_name);
+        title.setTextSize(17.5f);
+        title.setTypeface(null, Typeface.BOLD);
+        title.setTextColor(activity.getColor(R.color.text_primary));
+        headerRow.addView(title);
+
+        String appVer = getInstalledVersion(activity, activity.getPackageName());
+        TextView versionBadge = new TextView(activity);
+        versionBadge.setText("v" + (appVer != null ? appVer : "1.0.2"));
+        versionBadge.setTextSize(11.5f);
+        versionBadge.setTypeface(null, Typeface.BOLD);
+        versionBadge.setTextColor(activity.getColor(R.color.accent));
+        versionBadge.setPadding(dp(activity, 8), dp(activity, 2), dp(activity, 8), dp(activity, 2));
+        GradientDrawable badgeBg = new GradientDrawable();
+        badgeBg.setColor(activity.getColor(R.color.bg_surface_alt));
+        badgeBg.setCornerRadius(dp(activity, 10));
+        versionBadge.setBackground(badgeBg);
+        LinearLayout.LayoutParams badgeLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        badgeLp.leftMargin = dp(activity, 8);
+        headerRow.addView(versionBadge, badgeLp);
+        box.addView(headerRow);
 
         TextView desc = new TextView(activity);
         desc.setText(R.string.about_desc);
         desc.setTextSize(13.5f);
         desc.setTextColor(activity.getColor(R.color.text_secondary));
-        desc.setPadding(0, dp(activity, 12), 0, dp(activity, 10));
+        desc.setLineSpacing(dp(activity, 3), 1f);
+        desc.setPadding(0, dp(activity, 10), 0, dp(activity, 14));
         box.addView(desc);
 
-        addLink(activity, box, "https://github.com/hexstr/UnityFPSUnlocker");
-        addLink(activity, box, "https://github.com/34736384/petitplanet-fps-unlock");
+        // Project repository section
+        addSectionLabel(activity, box, R.string.about_section_repo, 0);
+        LinearLayout repoCard = createCard(activity);
+        addLinkItem(activity, repoCard, "INDEX1080/EndFieldFPSUnlocker", REPO_URL, REPO_URL, true);
+        box.addView(repoCard);
+
+        // References section
+        addSectionLabel(activity, box, R.string.about_section_refs, dp(activity, 14));
+        LinearLayout refsCard = createCard(activity);
+        addLinkItem(
+                activity,
+                refsCard,
+                "hexstr/UnityFPSUnlocker",
+                activity.getString(R.string.about_ref_ufps),
+                "https://github.com/hexstr/UnityFPSUnlocker",
+                false);
+        addCardDivider(activity, refsCard);
+        addLinkItem(
+                activity,
+                refsCard,
+                "34736384/petitplanet-fps-unlock",
+                activity.getString(R.string.about_ref_ui),
+                "https://github.com/34736384/petitplanet-fps-unlock",
+                false);
+        addCardDivider(activity, refsCard);
+        addLinkItem(
+                activity,
+                refsCard,
+                "hexhacking/xDL",
+                activity.getString(R.string.about_ref_xdl),
+                "https://github.com/hexhacking/xDL",
+                false);
+        box.addView(refsCard);
+
+        scroll.addView(box);
 
         new AlertDialog.Builder(activity)
                 .setTitle(R.string.about_title)
-                .setView(box)
+                .setView(scroll)
                 .setPositiveButton(R.string.btn_ok, null)
                 .show();
     }
@@ -125,20 +187,81 @@ public final class Dialogs {
         }
     }
 
-    private static void addLink(Activity activity, LinearLayout parent, String url) {
-        TextView link = new TextView(activity);
-        link.setText(url);
-        link.setTextSize(12.5f);
-        link.setTextColor(activity.getColor(R.color.accent));
-        link.setGravity(Gravity.CENTER_HORIZONTAL);
-        link.setPadding(0, dp(activity, 4), 0, dp(activity, 4));
-        link.setOnClickListener(v -> {
+    private static void addSectionLabel(Activity activity, LinearLayout parent, int textRes, int topMargin) {
+        TextView label = new TextView(activity);
+        label.setText(textRes);
+        label.setTextSize(12f);
+        label.setTypeface(null, Typeface.BOLD);
+        label.setTextColor(activity.getColor(R.color.text_secondary));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = topMargin;
+        lp.bottomMargin = dp(activity, 6);
+        parent.addView(label, lp);
+    }
+
+    private static LinearLayout createCard(Activity activity) {
+        LinearLayout card = new LinearLayout(activity);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackgroundResource(R.drawable.bg_card);
+        return card;
+    }
+
+    private static void addCardDivider(Activity activity, LinearLayout card) {
+        View divider = new View(activity);
+        divider.setBackgroundColor(activity.getColor(R.color.border_subtle));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 1));
+        lp.leftMargin = dp(activity, 14);
+        lp.rightMargin = dp(activity, 14);
+        card.addView(divider, lp);
+    }
+
+    private static void addLinkItem(
+            Activity activity,
+            LinearLayout parent,
+            String titleText,
+            String subtitleText,
+            String url,
+            boolean highlightTitle) {
+        LinearLayout item = new LinearLayout(activity);
+        item.setOrientation(LinearLayout.VERTICAL);
+        item.setPadding(dp(activity, 14), dp(activity, 10), dp(activity, 14), dp(activity, 10));
+
+        LinearLayout topRow = new LinearLayout(activity);
+        topRow.setOrientation(LinearLayout.HORIZONTAL);
+        topRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView title = new TextView(activity);
+        title.setText(titleText);
+        title.setTextSize(13.5f);
+        title.setTypeface(null, highlightTitle ? Typeface.BOLD : Typeface.NORMAL);
+        title.setTextColor(activity.getColor(highlightTitle ? R.color.accent : R.color.text_primary));
+        topRow.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView arrow = new TextView(activity);
+        arrow.setText("↗");
+        arrow.setTextSize(13.5f);
+        arrow.setTextColor(activity.getColor(R.color.accent));
+        arrow.setPadding(dp(activity, 8), 0, 0, 0);
+        topRow.addView(arrow);
+        item.addView(topRow);
+
+        TextView sub = new TextView(activity);
+        sub.setText(subtitleText);
+        sub.setTextSize(12f);
+        sub.setTextColor(activity.getColor(R.color.text_secondary));
+        sub.setPadding(0, dp(activity, 2), 0, 0);
+        item.addView(sub);
+
+        item.setClickable(true);
+        item.setOnClickListener(v -> {
             try {
                 activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
             } catch (Throwable ignored) {
             }
         });
-        parent.addView(link);
+        parent.addView(item);
     }
 
     private static int dp(Activity activity, int value) {

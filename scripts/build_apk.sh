@@ -11,7 +11,7 @@ KEYSTORE_DIR="$ROOT_DIR/.keystore"
 
 ANDROID_JAR="$LIBS_DIR/android.jar"
 XPOSED_JAR="$LIBS_DIR/xposed-api-82.jar"
-APK_OUT="$DIST_DIR/EndfieldFPSUnlocker-v1.0.1.apk"
+APK_OUT="$DIST_DIR/EndfieldFPSUnlocker-v1.0.2.apk"
 
 rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR/obj" "$BUILD_DIR/lib/arm64-v8a" "$BUILD_DIR/gen" "$BUILD_DIR/classes" "$BUILD_DIR/dex" "$DIST_DIR" "$KEYSTORE_DIR"
@@ -123,8 +123,8 @@ aapt2 link \
     --java "$BUILD_DIR/gen" \
     --min-sdk-version 28 \
     --target-sdk-version 35 \
-    --version-code 2 \
-    --version-name 1.0.1 \
+    --version-code 3 \
+    --version-name 1.0.2 \
     "$BUILD_DIR/res.zip"
 
 echo "==> [3/6] Compiling Java sources with javac..."
