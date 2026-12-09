@@ -231,12 +231,21 @@ PYEOF
 
 echo "==> [6/6] Signing APK with apksigner (v1 + v2 + v3)..."
 KEYSTORE="$KEYSTORE_DIR/endfield-release.jks"
+if [ -f "$KEYSTORE_DIR/keystore.properties" ]; then
+    # shellcheck disable=SC1091
+    source "$KEYSTORE_DIR/keystore.properties"
+fi
+export SIGNING_KEY_ALIAS="${SIGNING_KEY_ALIAS:-endfield}"
+export SIGNING_STORE_PASSWORD="${SIGNING_STORE_PASSWORD:-endfield123}"
+export SIGNING_KEY_PASSWORD="${SIGNING_KEY_PASSWORD:-$SIGNING_STORE_PASSWORD}"
+
 if [ ! -f "$KEYSTORE" ]; then
     "$KEYTOOL_BIN" -genkeypair \
+        -storetype PKCS12 \
         -keystore "$KEYSTORE" \
-        -storepass endfield123 \
-        -keypass endfield123 \
-        -alias endfield \
+        -storepass "$SIGNING_STORE_PASSWORD" \
+        -keypass "$SIGNING_KEY_PASSWORD" \
+        -alias "$SIGNING_KEY_ALIAS" \
         -keyalg RSA \
         -keysize 2048 \
         -validity 10000 \
@@ -246,15 +255,15 @@ fi
 apksigner sign \
     --min-sdk-version 24 \
     --ks "$KEYSTORE" \
-    --ks-key-alias endfield \
-    --ks-pass pass:endfield123 \
-    --key-pass pass:endfield123 \
+    --ks-key-alias "$SIGNING_KEY_ALIAS" \
+    --ks-pass env:SIGNING_STORE_PASSWORD \
+    --key-pass env:SIGNING_KEY_PASSWORD \
     --v1-signing-enabled true \
     --v2-signing-enabled true \
     --v3-signing-enabled true \
     --out "$APK_OUT" \
     "$BUILD_DIR/aligned.apk"
 
-apksigner verify --verbose "$APK_OUT"
+apksigner verify --verbose --print-certs "$APK_OUT"
 ls -lh "$APK_OUT"
 echo "==> Build succeeded: $APK_OUT"

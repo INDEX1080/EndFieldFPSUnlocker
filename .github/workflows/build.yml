@@ -36,35 +36,55 @@ jobs:
         run: gradle assembleRelease --no-daemon
 
       - name: Align and sign APK
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
           VERSION=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
           mkdir -p dist .keystore
           KEYSTORE=.keystore/endfield-release.jks
-          keytool -genkeypair \
-            -keystore "$KEYSTORE" \
-            -storepass endfield123 \
-            -keypass endfield123 \
-            -alias endfield \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -dname "CN=EndfieldFPSUnlocker, OU=LSPosed, O=Community, L=Local, ST=Local, C=CN"
+
+          if [ -n "${SIGNING_KEYSTORE_BASE64:-}" ]; then
+            echo "==> Using persistent release keystore from GitHub Secrets"
+            printf '%s' "$SIGNING_KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > "$KEYSTORE"
+            : "${SIGNING_STORE_PASSWORD:?Missing SIGNING_STORE_PASSWORD secret}"
+            : "${SIGNING_KEY_ALIAS:?Missing SIGNING_KEY_ALIAS secret}"
+            : "${SIGNING_KEY_PASSWORD:?Missing SIGNING_KEY_PASSWORD secret}"
+          else
+            echo "::warning::SIGNING_KEYSTORE_BASE64 not configured; falling back to ephemeral keystore"
+            export SIGNING_KEY_ALIAS="endfield"
+            export SIGNING_STORE_PASSWORD="endfield123"
+            export SIGNING_KEY_PASSWORD="endfield123"
+            keytool -genkeypair \
+              -storetype PKCS12 \
+              -keystore "$KEYSTORE" \
+              -storepass "$SIGNING_STORE_PASSWORD" \
+              -keypass "$SIGNING_KEY_PASSWORD" \
+              -alias "$SIGNING_KEY_ALIAS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=EndfieldFPSUnlocker, OU=LSPosed, O=Community, L=Local, ST=Local, C=CN"
+          fi
+
           "${ANDROID_HOME}/build-tools/35.0.0/zipalign" -P 16 -f 4 \
             app/build/outputs/apk/release/app-release-unsigned.apk \
             dist/aligned.apk
           "${ANDROID_HOME}/build-tools/35.0.0/apksigner" sign \
             --min-sdk-version 24 \
             --ks "$KEYSTORE" \
-            --ks-key-alias endfield \
-            --ks-pass pass:endfield123 \
-            --key-pass pass:endfield123 \
+            --ks-key-alias "$SIGNING_KEY_ALIAS" \
+            --ks-pass env:SIGNING_STORE_PASSWORD \
+            --key-pass env:SIGNING_KEY_PASSWORD \
             --v1-signing-enabled true \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --out "dist/EndfieldFPSUnlocker-v${VERSION}.apk" \
             dist/aligned.apk
-          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose "dist/EndfieldFPSUnlocker-v${VERSION}.apk"
-          rm -f dist/aligned.apk
+          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs "dist/EndfieldFPSUnlocker-v${VERSION}.apk"
+          rm -f "$KEYSTORE" dist/aligned.apk
           ls -lh "dist/EndfieldFPSUnlocker-v${VERSION}.apk"
 
       - name: Upload APK artifact
