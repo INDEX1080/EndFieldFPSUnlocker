@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Endfield FPS Unlocker</string>
+    <string name="xposed_description">Unlock 60Hz/60FPS limit for Arknights: Endfield (com.hypergryph.endfield)</string>
+
+    <string name="menu_options">Options</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_status">Module Status</string>
+    <string name="menu_about">About</string>
+
+    <string name="label_fps">FPS:</string>
+    <string name="cb_unlimited">Unlimited</string>
+    <string name="hint_unlimited">Removes the frame rate cap and disables in-game V-Sync.\nActual FPS is still capped by your display refresh rate.</string>
+    <string name="cb_auto_start">Start Game Automatically</string>
+    <string name="hint_auto_start">Takes effect on subsequent app launch</string>
+    <string name="btn_start_game">Start Game</string>
+    <string name="toast_game_not_installed">com.hypergryph.endfield is not installed</string>
+    <string name="toast_module_disabled">Unlocker is disabled in Settings; launching game normally</string>
+
+    <string name="status_lsposed_active">LSPosed Active (xposedsharedprefs ready)</string>
+    <string name="status_lsposed_inactive">Not activated in LSPosed — enable module and check com.hypergryph.endfield</string>
+    <string name="status_target_installed">Target: %1$s (v%2$s)</string>
+    <string name="status_target_missing">Target %1$s not detected</string>
+    <string name="status_display_hz">Display max: %.1f Hz</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="label_auto_save">All settings will be saved automatically</string>
+    <string name="tab_general">General</string>
+    <string name="tab_hook">Hook Options</string>
+    <string name="tab_advanced">Advanced</string>
+
+    <string name="cb_enable_module">Enable FPS Unlocker</string>
+    <string name="desc_enable_module">Master switch for hooking com.hypergryph.endfield</string>
+    <string name="cb_power_save">Power Saving</string>
+    <string name="desc_power_save">Sets FPS to 10 when the game loses focus (switches to Safe Poll Mode automatically)</string>
+    <string name="cb_disable_vsync">Disable V-Sync</string>
+    <string name="desc_disable_vsync">Calls QualitySettings.set_vSyncCount(0) so V-Sync does not throttle frame rate</string>
+    <string name="label_display_mode">Preferred Display Mode:</string>
+    <string name="desc_display_mode">Forces high refresh rate Display.Mode on Unity window to bypass Android 60Hz lock</string>
+    <string name="display_mode_auto_highest">Auto-select highest refresh rate (Recommended)</string>
+    <string name="display_mode_unchanged">Keep system default (Do not modify)</string>
+
+    <string name="label_delay_sec">Injection Delay (seconds):</string>
+    <string name="desc_delay_sec">Wait time after game launch before resolving libil2cpp.so (default: 8s)</string>
+    <string name="cb_mod_opcode">Patch Opcode Lock (RET)</string>
+    <string name="desc_mod_opcode">Patches UnityEngine.Application::set_targetFrameRate with RET after applying FPS so the game cannot re-lock to 60Hz. Uncheck to use Safe Poll Mode without modifying code pages.</string>
+    <string name="label_poll_interval">Safe Poll Interval (ms):</string>
+    <string name="desc_poll_interval">Re-apply interval when Patch Opcode is off or Power Saving is on (default: 1000ms)</string>
+    <string name="cb_lock_window_refresh">Lock Window &amp; Surface Refresh Rate</string>
+    <string name="desc_lock_window_refresh">Intercepts Window.setAttributes and Surface.setFrameRate to prevent 60Hz downgrade</string>
+    <string name="cb_custom_scale">Custom Resolution Scale</string>
+    <string name="label_scale_factor">Scale Factor (0.50 - 2.00):</string>
+    <string name="desc_custom_scale">Multiplies Unity render resolution by this factor (leave unchecked for native 1.00x)</string>
+
+    <string name="label_target_pkg">Target Package:</string>
+    <string name="cb_include_global">Also Support Global Client (com.gryphline.endfield.gp)</string>
+    <string name="cb_verbose_log">Verbose Debug Logging</string>
+    <string name="desc_verbose_log">Outputs detailed hook diagnostics to logcat tag EndfieldFPSUnlocker</string>
+    <string name="btn_reset_defaults">Reset All Settings to Defaults</string>
+    <string name="toast_reset_done">Defaults restored</string>
+
+    <string name="about_title">About</string>
+    <string name="about_header">Endfield FPS Unlocker\nv1.0.1</string>
+    <string name="about_desc">LSPosed module to unlock 60Hz/60FPS cap for Arknights: Endfield (com.hypergryph.endfield).\n\nImplementation reference:\n• hexstr/UnityFPSUnlocker (IL2CPP icall + Display.Mode)\nUI reference:\n• 34736384/petitplanet-fps-unlock</string>
+    <string name="status_dialog_title">Module Diagnostics</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_close">Close</string>
+</resources>

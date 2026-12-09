@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">终末地 FPS 解锁器</string>
+    <string name="xposed_description">解除《明日方舟：终末地》(com.hypergryph.endfield) 60Hz/60FPS 帧率限制</string>
+
+    <string name="menu_options">选项</string>
+    <string name="menu_settings">设置</string>
+    <string name="menu_status">模块状态</string>
+    <string name="menu_about">关于</string>
+
+    <string name="label_fps">FPS:</string>
+    <string name="cb_unlimited">无限制</string>
+    <string name="hint_unlimited">移除帧率上限并关闭游戏垂直同步。\n实际帧率仍受限于屏幕当前刷新率。</string>
+    <string name="cb_auto_start">自动启动游戏</string>
+    <string name="hint_auto_start">将在下次打开解锁器时生效</string>
+    <string name="btn_start_game">启动游戏</string>
+    <string name="toast_game_not_installed">未检测到《明日方舟：终末地》(com.hypergryph.endfield)</string>
+    <string name="toast_module_disabled">解锁功能已在设置中关闭，将以默认方式启动游戏</string>
+
+    <string name="status_lsposed_active">LSPosed 已激活（配置同步就绪）</string>
+    <string name="status_lsposed_inactive">LSPosed 未激活 — 请在 LSPosed 中启用模块并勾选终末地</string>
+    <string name="status_target_installed">目标应用：%1$s (v%2$s)</string>
+    <string name="status_target_missing">未安装目标应用：%1$s</string>
+    <string name="status_display_hz">屏幕最高刷新率：%.1f Hz</string>
+
+    <string name="settings_title">设置</string>
+    <string name="label_auto_save">所有设置将自动保存</string>
+    <string name="tab_general">常规</string>
+    <string name="tab_hook">Hook 选项</string>
+    <string name="tab_advanced">高级</string>
+
+    <string name="cb_enable_module">启用帧率解锁</string>
+    <string name="desc_enable_module">总开关：控制是否对 com.hypergryph.endfield 应用帧率解锁</string>
+    <string name="cb_power_save">省电模式</string>
+    <string name="desc_power_save">游戏失去焦点（切出后台）时将帧率设为 10（启用时自动切换为安全轮询模式）</string>
+    <string name="cb_disable_vsync">关闭垂直同步 (V-Sync)</string>
+    <string name="desc_disable_vsync">调用 QualitySettings.set_vSyncCount(0)，防止垂直同步限制帧率</string>
+    <string name="label_display_mode">强制高刷显示模式：</string>
+    <string name="desc_display_mode">设置 Unity 窗口的 preferredDisplayModeId，解除系统 60Hz 刷新率锁</string>
+    <string name="display_mode_auto_highest">自动选择最高刷新率（推荐）</string>
+    <string name="display_mode_unchanged">保持系统默认（不修改）</string>
+
+    <string name="label_delay_sec">注入延迟（秒）：</string>
+    <string name="desc_delay_sec">游戏启动后等待加载 libil2cpp.so 的延迟时间（默认 8 秒）</string>
+    <string name="cb_mod_opcode">修改指令锁定 (Patch Opcode)</string>
+    <string name="desc_mod_opcode">设置目标帧率后将 set_targetFrameRate 入口改写为 RET，防止游戏重新锁回 60Hz。取消勾选则启用不修改代码段的安全轮询模式。</string>
+    <string name="label_poll_interval">安全轮询间隔（毫秒）：</string>
+    <string name="desc_poll_interval">关闭 Patch Opcode 或开启省电模式时定时检查并维持帧率的间隔（默认 1000ms）</string>
+    <string name="cb_lock_window_refresh">锁定窗口与 Surface 刷新率</string>
+    <string name="desc_lock_window_refresh">拦截 Window.setAttributes 与 Surface.setFrameRate，防止游戏或系统降回 60Hz</string>
+    <string name="cb_custom_scale">自定义分辨率缩放</string>
+    <string name="label_scale_factor">缩放倍率（0.50 - 2.00）：</string>
+    <string name="desc_custom_scale">按倍率缩放 Unity 渲染分辨率（保持取消勾选即为原生 1.00x）</string>
+
+    <string name="label_target_pkg">目标包名：</string>
+    <string name="cb_include_global">同时兼容国际服 (com.gryphline.endfield.gp)</string>
+    <string name="cb_verbose_log">输出详细调试日志</string>
+    <string name="desc_verbose_log">向 logcat（标签 EndfieldFPSUnlocker）输出详细 Hook 与帧率日志</string>
+    <string name="btn_reset_defaults">恢复默认设置</string>
+    <string name="toast_reset_done">已恢复默认设置</string>
+
+    <string name="about_title">关于</string>
+    <string name="about_header">终末地 FPS 解锁器\nv1.0.1</string>
+    <string name="about_desc">用于解除《明日方舟：终末地》(com.hypergryph.endfield) 60Hz/60FPS 帧率限制的 LSPosed 模块。\n\n实现原理参考：\n• hexstr/UnityFPSUnlocker（IL2CPP icall + Display.Mode）\n界面布局参考：\n• 34736384/petitplanet-fps-unlock</string>
+    <string name="status_dialog_title">模块状态与诊断</string>
+    <string name="btn_ok">确定</string>
+    <string name="btn_close">关闭</string>
+</resources>
