@@ -2,6 +2,8 @@
 
 《明日方舟：终末地》（国服 `com.hypergryph.endfield`，可选兼容国际服 `com.gryphline.endfield.gp`）的 Android **LSPosed / Xposed** 模块，用于解除 60Hz 刷新率锁和 60FPS 帧率上限。
 
+**更新说明**：如无底层修改或小众 Bug 出现，本项目将不再进行更新。
+
 > [!CAUTION]
 > **封号风险提示**
 >
